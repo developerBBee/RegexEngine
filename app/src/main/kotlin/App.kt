@@ -1,20 +1,42 @@
 package academy.kt.app
 
-import academy.kt.utils.Printer
+import regex.Character
+import regex.Concat
+import regex.Dot
+import regex.Or
+import regex.Star
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    val message = "Hello, " + name + "!"
-    val printer = Printer(message)
-    printer.printMessage()
+    // Regex("ab")
+    val regex = Concat(Star(Character('a')), Character('b'))
+    val textA = "aaab"
+    val textB = "aaaba"
+    val isMatchA = regex.isMatch(textA)
+    val isMatchB = regex.isMatch(textB)
+    println("$regex, $textA -> $isMatchA")
+    println("$regex, $textB -> $isMatchB")
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+    val regex2 = Or(
+        Concat(Character('a'), Character('b')),
+        Concat(Character('b'), Character('a'))
+    )
+    val text2A = "ab"
+    val text2B = "ba"
+    val text2C = "aba"
+    val isMatch2A = regex2.isMatch(text2A)
+    val isMatch2B = regex2.isMatch(text2B)
+    val isMatch2C = regex2.isMatch(text2C)
+    println("$regex2, $text2A -> $isMatch2A")
+    println("$regex2, $text2B -> $isMatch2B")
+    println("$regex2, $text2C -> $isMatch2C")
+
+    val regex3 = Dot
+    val text3A = "a"
+    val text3B = "aa"
+    val isMatch3A = regex3.isMatch(text3A)
+    val isMatch3B = regex3.isMatch(text3B)
+    println("$regex3, $text3A -> $isMatch3A")
+    println("$regex3, $text3B -> $isMatch3B")
 }
